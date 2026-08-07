@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dear Farsya Salsabila Lubis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(145deg, #0b0b2b 0%, #1a1a4e 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .app-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 700px;
+      background: radial-gradient(circle at 30% 30%, #f5b7d9, #a8d8f0);
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(255, 215, 245, 0.5);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 200, 220, 0.6);
+    }
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      opacity: 0;
+      transform: scale(0.94);
+      pointer-events: none;
+      background: transparent;
+      overflow-y: auto;
+    }
+    .page.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: all;
+      z-index: 10;
+    }
+    #page1 {
+      background: radial-gradient(circle at 20% 30%, #fbc6dc, #a3d0e0);
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .stars-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: twinkle 3s infinite alternate;
+      color: #fff9e6;
+      text-shadow: 0 0 12px #ffe4f0, 0 0 25px #b3d9ff;
+      opacity: 0.7;
+    }
+    .star:nth-child(1) { top: 8%; left: 12%; animation-duration: 2.2s; font-size: 2rem; }
+    .star:nth-child(2) { top: 18%; right: 8%; animation-duration: 2.8s; }
+    .star:nth-child(3) { top: 45%; left: 6%; animation-duration: 3.4s; font-size: 2.8rem; }
+    .star:nth-child(4) { top: 70%; right: 5%; animation-duration: 2.5s; }
+    .star:nth-child(5) { top: 85%; left: 20%; animation-duration: 3.8s; }
+    .star:nth-child(6) { top: 30%; right: 20%; animation-duration: 2.0s; }
+    .star:nth-child(7) { top: 65%; left: 25%; animation-duration: 3.0s; }
+    .star:nth-child(8) { bottom: 12%; right: 22%; animation-duration: 2.7s; }
+    .cute-element {
+      position: absolute;
+      font-size: 2.4rem;
+      opacity: 0.5;
+      filter: drop-shadow(0 4px 8px rgba(255, 105, 180, 0.3));
+      animation: float 5s infinite alternate ease-in-out;
+      z-index: 1;
+    }
+    .cute-element:nth-of-type(1) { top: 12%; left: 5%; font-size: 2.8rem; animation-duration: 6s; }
+    .cute-element:nth-of-type(2) { bottom: 18%; right: 8%; font-size: 2.2rem; animation-duration: 7s; }
+    .cute-element:nth-of-type(3) { top: 50%; left: 75%; font-size: 2rem; animation-duration: 4.5s; }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(-4deg); }
+      100% { transform: translateY(-18px) rotate(6deg); }
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+    .main-title {
+      position: relative;
+      z-index: 5;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #110b3a;
+      background: rgba(255, 240, 250, 0.4);
+      backdrop-filter: blur(6px);
+      padding: 14px 22px;
+      border-radius: 60px;
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.2);
+      text-shadow: 0 2px 0 #fbb1d0, 0 4px 10px rgba(255, 180, 220, 0.6);
+      letter-spacing: -0.5px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 10px;
+      max-width: 90%;
+    }
+    .sub-greeting {
+      position: relative;
+      z-index: 5;
+      font-size: 1.3rem;
+      background: rgba(255, 215, 235, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 8px 24px;
+      border-radius: 40px;
+      color: #1e085a;
+      font-weight: 600;
+      border: 1px solid white;
+      margin-top: 0px;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    .cat-button {
+      position: relative;
+      z-index: 20;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle at 40% 40%, #ffe7f2, #c7e2ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 30px -5px #1f1250, 0 0 0 6px rgba(255, 140, 210, 0.3);
+      border: 3px solid white;
+      cursor: pointer;
+      transition: 0.2s ease;
+      margin: 10px 0;
+      animation: pulse-cat 2.2s infinite alternate;
+    }
+    .cat-button:hover { transform: scale(1.03); }
+    .cat-button:active { transform: scale(0.94); }
+    @keyframes pulse-cat {
+      0% { box-shadow: 0 10px 25px -2px #c23b7c, 0 0 0 4px rgba(255, 105, 180, 0.3); }
+      100% { box-shadow: 0 20px 40px -2px #3f2a7a, 0 0 0 10px rgba(50, 150, 255, 0.2); }
+    }
+    .cat-icon {
+      width: 88px;
+      height: 88px;
+      background: #fce1ec;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.2rem;
+      transition: 0.2s ease;
+      background: radial-gradient(circle at 30% 30%, #fdd8eb, #b7daf5);
+      box-shadow: inset 0 -4px 8px rgba(0,0,0,0.1);
+      border: 3px solid white;
+      color: #281d4a;
+    }
+    .cat-icon .cat-face {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transform: scale(1.1);
+    }
+    .cat-icon .cat-face .eyes {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .cat-icon .cat-face .eye {
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .cat-icon .cat-face .mouth {
+      font-size: 1.7rem;
+      transition: 0.2s;
+      margin-top: -4px;
+    }
+    #page2 {
+      background: radial-gradient(circle at 70% 20%, #ffd6ec, #b3daf5);
+      padding: 15px 12px;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      margin: 8px 0 4px;
+      z-index: 5;
+    }
+    .photo-item {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      padding: 8px;
+      box-shadow: 0 10px 20px -6px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1b115a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      background: #fce9f2;
+      background-image: linear-gradient(145deg, #ffd5ed, #b2d6f5);
+      overflow: hidden;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+    .letter-box {
+      background: rgba(255, 240, 248, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 18px 14px;
+      border-radius: 38px;
+      border: 2px solid white;
+      max-height: 260px;
+      overflow-y: auto;
+      width: 100%;
+      box-shadow: inset 0 0 20px rgba(255, 180, 220, 0.3);
+      margin-top: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #f598c1 #ffe7f2;
+    }
+    .letter-box p {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: #0f0842;
+      font-weight: 500;
+      margin-bottom: 10px;
+      text-align: left;
+      padding: 0 4px;
+    }
+    .letter-box p:last-child { margin-bottom: 0; }
+    .letter-box::-webkit-scrollbar { width: 5px; }
+    .letter-box::-webkit-scrollbar-track { background: #ffd9ec; border-radius: 10px; }
+    .letter-box::-webkit-scrollbar-thumb { background: #e079b0; border-radius: 10px; }
+    .back-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 30;
+      background: rgba(255,255,240,0.5);
+      backdrop-filter: blur(4px);
+      border: 1px solid white;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1f0b47;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-btn:hover { background: rgba(255,255,240,0.8); }
+    @media (max-width: 450px) {
+      .app-wrapper { height: 680px; }
+      .main-title { font-size: 1.7rem; padding: 10px 16px; }
+      .cat-button { width: 90px; height: 90px; }
+      .cat-icon { width: 72px; height: 72px; font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper" id="appWrapper">
+
+  <!-- HALAMAN 1 -->
+  <div class="page active" id="page1">
+    <div class="stars-container">
+      <span class="star">✦</span><span class="star">✧</span><span class="star">★</span>
+      <span class="star">✶</span><span class="star">✨</span><span class="star">❀</span>
+      <span class="star">✿</span><span class="star">🌸</span>
+    </div>
+    <div class="cute-element">🐇</div>
+    <div class="cute-element">🐻‍❄️</div>
+    <div class="cute-element">🦊</div>
+
+    <div style="position:relative; z-index:5; display: flex; flex-direction: column; align-items: center;">
+      <div class="main-title">Dear Farsya Salsabila Lubis</div>
+      <div class="sub-greeting">✨ 1st Anniversary ✨</div>
+    </div>
+
+    <div class="cat-button" id="catButton">
+      <div class="cat-icon" id="catIcon">
+        <div class="cat-face" id="catFace">
+          <div class="eyes">
+            <span class="eye" id="leftEye">◕</span>
+            <span class="eye" id="rightEye">◕</span>
+          </div>
+          <div class="mouth" id="catMouth">😊</div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; z-index:5; color: #250b4a; font-weight: 600; background: rgba(255,240,250,0.4); backdrop-filter: blur(2px); padding: 6px 20px; border-radius: 40px; margin-top: 2px; border: 1px solid white; font-size:0.9rem;">klik kucingnya ✦</div>
+  </div>
+
+  <!-- HALAMAN 2 -->
+  <div class="page" id="page2">
+    <div class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> kembali</div>
+
+    <!-- ========================================== -->
+    <!-- 5 FOTO - SUDAH PAKAI LINK DARI POSTIMAGES -->
+    <!-- ========================================== -->
+    <div class="photo-grid">
+      <div class="photo-item">
+        <img src="https://i.postimg.cc/Bv43pQHS/foto1.jpg" alt="foto 1">
+      </div>
+      <div class="photo-item">
+        <img src="https://i.postimg.cc/gJ6PkXPB/foto2.jpg" alt="foto 2">
+      </div>
+      <div class="photo-item">
+        <img src="https://i.postimg.cc/153JGx8X/foto3.jpg" alt="foto 3">
+      </div>
+      <div class="photo-item">
+        <img src="https://i.postimg.cc/kG4Kbmfc/foto4.jpg" alt="foto 4">
+      </div>
+      <div class="photo-item" style="grid-column: span 2;">
+        <img src="https://i.postimg.cc/6pthcDjj/foto5.jpg" alt="foto 5">
+      </div>
+    </div>
+
+    <!-- SURAT -->
+    <div class="letter-box">
+      <p>hey hey !! first of all .. happy 1st anniversary Sayanggg kuuu 🤍🤍<br>
+      satu tahun penuh cerita, tawa, air mata, pelukan, diam-diam saling ngerti, dan saling bertahan. gak nyangka ya kita bisa sampai sejauh ini. awalnya cuma kenal biasa, lama-lama jadi tempat pulang. jadi orang yang paling ngerti, jadi satu-satunya yang bisa nenangin tanpa banyak kata. selama setahun ini, kamu udah banyak banget ngasih aku hal yang mungkin gak bisa aku balas satu per satu.</p>
+      <p>kesabaran kamu, perjuangan kamu buat terus ada semua itu gak pernah aku anggap sepele. aku tahu kita gak sempurna. kadang salah paham, kadang saling bikin kecewa. tapi hebatnya, kita gak pernah bener-bener ninggalin. selalu ada yang mau memperbaiki. selalu ada yang mau bertahan. aku bersyukur banget, dari semua orang yang bisa datang dan pergi, semesta milih kamu buat jadi temen aku jatuh cinta setiap hari dan aku harap, setiap hari ke depan pun, tetap kamu.</p>
+      <p>terima kasih ya, udah bareng aku sampai di titik satu tahun ini. semoga tahun-tahun selanjutnya bisa kita lewatin bareng, saling jaga, saling kuat, dan saling cinta.<br>
+      aku sayang kamu.<br>
+      selamat 365 hari cinta</p>
+      <p>aku mau ngucapin banyak trimakasi untuk semua hal yang telah kmu berikan untukku, trimakasi atas semua waktu perhatian dan rasa sayang yg telah kamu berikan kepadaku sampai saat ini, trimakasi sudah bersabar menghadapi aku, dan sikap aku yg seperti ini, aku usahain kedepannya aku akan lebih baik lagi untuk memperbaiki diri aku sendiri aku hanya butuh kmu disini Temani aku untuk menjadi yg lebih baik lagi,kamu itu sangat berharga dikehidupanku, kmu itu sosok yg sangat-sangat sempurna menurut aku aku merasasempurna jika km berada disampingku, aku ga takut dengan rintangan apapun yg ada didepan kita kedepannya, asalkan ada kmu aku yakin kita bisa melewatinya sama sama, jangan tinggalin aku ya,</p>
+      <p>terima kasih yaa sayangg, sudah memilih aku di saat kamu punya banyak pilihan yg yg bisa kamu pilih, yg masih bisa punya alasan untuk pergi, tapi kamu milih aku yg banyak kurangnya yg masih banyak harus belajar buat bikin kamu nyaman, tapi kamu milih buat tetap bertahan, terima kasih sudah tetap percaya sama hubungan ini, walaupun kita sama" tahu apapun akhirnya kita tetap ga bisa berakhir dgn kata selamanya. Terima kasih sudah sabar menghadapi aku, dengan semua kekuranganku,satu hal yang pasti, perasaan aku ke kamu beneran tuluss ngga pernah setengah".</p>
+      <p style="font-weight:700; text-align:center; color:#571f5e;">SELAMAT 365 HARI SAYANG😙🤍</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const catButton = document.getElementById('catButton');
+    const backBtn = document.getElementById('backBtn');
+    const leftEye = document.getElementById('leftEye');
+    const rightEye = document.getElementById('rightEye');
+    const catMouth = document.getElementById('catMouth');
+
+    let isSmile = false;
+
+    function goToPage2() {
+      page1.classList.remove('active');
+      page2.classList.add('active');
+    }
+
+    function goToPage1() {
+      page2.classList.remove('active');
+      page1.classList.add('active');
+      if (isSmile) resetCatFace();
+    }
+
+    function resetCatFace() {
+      leftEye.textContent = '◕';
+      rightEye.textContent = '◕';
+      catMouth.textContent = '😊';
+      isSmile = false;
+    }
+
+    function setSmileEyesClosed() {
+      leftEye.textContent = '▢';
+      rightEye.textContent = '▢';
+      catMouth.textContent = '😄';
+      isSmile = true;
+    }
+
+    catButton.addEventListener('click', function(e) {
+      e.stopPropagation();
+      setSmileEyesClosed();
+      setTimeout(() => {
+        goToPage2();
+        setTimeout(() => resetCatFace(), 100);
+      }, 500);
+    });
+
+    backBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      goToPage1();
+    });
+  })();
+</script>
+</body>
+</html>
